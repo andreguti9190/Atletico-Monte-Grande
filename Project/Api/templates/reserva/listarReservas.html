@@ -1,0 +1,15 @@
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Listar Reservas</h1>
+<a href="{% url 'crear_reserva' %}">Crear</a>
+{% for i in reservas %}
+<div class="reservas">
+    <p>{{ i.cliente }}</p>
+    <p>{{ i.cancha }}</p>
+    <p>{{ i.horario }}</p>
+    <p>{{ i.fecha }}</p>
+    <a href="{% url 'editar_reserva' i.Id %}">Modificar</a>
+    <a href="{% url 'eliminar_reserva' i.Id %}">Eliminar</a>
+</div>
+{% endfor %}
+{% endblock %}

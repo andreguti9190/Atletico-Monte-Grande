@@ -1,0 +1,13 @@
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Listar Clientes</h1>
+<a href="{% url 'crear_cliente' %}">Crear</a>
+{% for i in clientes %}
+<div class="clientes">
+    <h2>{{ i.Nombre}} </h2>
+    <p>{{ i.Telefono }}</p>
+    <a href="{% url 'editar_cliente' i.Id %}">Modificar</a>
+    <a href="{% url 'eliminar_cliente' i.Id %}">Eliminar</a>
+</div>
+{% endfor %}
+{% endblock %}

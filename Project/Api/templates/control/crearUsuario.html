@@ -1,3 +1,5 @@
+{% extends 'Base.html' %}
+{% block content %}
 <h1>Crear usuario</h1>
 <form action="" method="post">
     {% csrf_token %}
@@ -5,3 +7,4 @@
     {{ error }}
     <button type="submit">Registrar usuario</button>
 </form>
+{% endblock %}

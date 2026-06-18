@@ -1,0 +1,9 @@
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Eliminar Cliente {{cliente.Nombre}}</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    <p>Si eliminas este dato vas a eliminar todas las reservas que estan asociadas a este cliente</p>
+    <button type="submit">Eliminar</button>
+</form>
+{% endblock %}

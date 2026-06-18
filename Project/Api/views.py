@@ -20,11 +20,15 @@ def Login(request):
             Clave=clave
         ).first()
         if usuario:
-            request.session['usuarioId'] = usuario.Id
-            request.session['usuarioNombre'] = usuario.Nombre
-            request.session['usuarioRol'] = usuario.RolUsuario.Nombre
-            return redirect('home')
-        data['error']='Usuario o contraseña es incorrecto'
+            if usuario.Activo:
+                request.session['usuarioId'] = usuario.Id
+                request.session['usuarioNombre'] = usuario.Nombre
+                request.session['usuarioRol'] = usuario.RolUsuario.Nombre
+                return redirect('home')
+            else:
+                data['error']='Usuario inactivo'
+        else:
+            data['error']='Usuario o contraseña es incorrecto'
     data['form']=UsuarioLoginForm()
     return render(request,'api/login.html',data)
 

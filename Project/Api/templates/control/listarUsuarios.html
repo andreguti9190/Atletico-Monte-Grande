@@ -1,4 +1,7 @@
+{% extends 'Base.html' %}
+{% block content %}
 <h1>Listar Usuarios</h1>
+<a href="{% url 'crear_usuario' %}">Crear</a>
 {% for i in usuarios %}
 <div class="usuario">
     <h2>{{ i.Nombre}} </h2>
@@ -10,5 +13,7 @@
         <p>Inactivo</p>
     {% endif %}
     <p>{{ i.RolUsuario.Nombre }}</p>
+    <a href="{% url 'editar_usuario' i.Id %}">Editar</a>
 </div>
 {% endfor %}
+{% endblock %}

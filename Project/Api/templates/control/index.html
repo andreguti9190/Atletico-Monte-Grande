@@ -1,1 +1,6 @@
-<h1>Control Admin</h1>
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Control Admin</h1> 
+<a href="{% url 'listar_usuarios' %}">Usuarios</a>
+<a href="{% url 'listar_canchas' %}">Canchas</a>
+{% endblock %}

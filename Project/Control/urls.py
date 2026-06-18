@@ -6,4 +6,7 @@ urlpatterns = [
     path('user/', ListarUsuarios, name='listar_usuarios'),
     path('user/create/', CrearUsuario, name='crear_usuario'),
     path('user/edit/<int:id>/', EditarUsuario, name='editar_usuario'),
+    path('canchas/', ListarCanchas, name='listar_canchas'),
+    path('canchas/create/', CrearCanchas, name='crear_cancha'),
+    path('canchas/edit/<int:id>/', EditarCanchas, name='editar_cancha'),
 ]

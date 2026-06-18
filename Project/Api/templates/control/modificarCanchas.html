@@ -1,0 +1,10 @@
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Modificar canchas</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form }}
+    {{ error }}
+    <button type="submit">Modificar canchas</button>
+</form>
+{% endblock %}

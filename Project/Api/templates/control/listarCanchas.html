@@ -1,0 +1,23 @@
+{% extends 'Base.html' %}
+{% block content %}
+<h1>Listar Canchas</h1>
+<a href="{% url 'crear_cancha' %}">Crear</a>
+{% for i in canchas %}
+<div class="canchas">
+    <h2>{{ i.Nombre}} </h2>
+    <p>{{ i.Direccion }}</p>
+    {% if not Descripcion %}
+        <p>No tiene descripcion</p>
+    {% else %}
+        <p>{{ i.Descripcion }}</p>
+    {% endif %}
+    <p>{{ i.Precio_hora }}</p>
+    {% if i.Activa %}
+        <p>Activo</p>
+    {% else %}
+        <p>Inactivo</p>
+    {% endif %}
+    <a href="{% url 'editar_cancha' i.Id %}">Editar</a>
+</div>
+{% endfor %}
+{% endblock %}

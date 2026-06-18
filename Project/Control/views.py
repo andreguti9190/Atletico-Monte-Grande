@@ -1,15 +1,23 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from Api.models import Usuario
+from .models import Cancha
 from Api.forms import UsuarioForm
+from .forms import CanchaForm
 
 # Create your views here.
 def Control(request):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
     return render(request,'control/index.html')
 def ListarUsuarios(request):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
     data={}
     data['usuarios']=Usuario.objects.all()
     return render(request,'control/listarUsuarios.html',data)
 def CrearUsuario(request):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
     data={}
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
@@ -20,6 +28,8 @@ def CrearUsuario(request):
     data['form']= UsuarioForm()
     return render(request,'control/crearUsuario.html',data)
 def EditarUsuario(request,id):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
     data={}
     query = get_object_or_404(Usuario,Id=id)
     data['form']= UsuarioForm(instance=query)
@@ -30,3 +40,34 @@ def EditarUsuario(request,id):
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
     return render(request,'control/modificarUsuario.html',data)
+def ListarCanchas(request):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
+    data={}
+    data['canchas']=Cancha.objects.all()
+    return render(request,'control/listarCanchas.html',data)
+def CrearCanchas(request):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
+    data={}
+    if request.method == 'POST':
+        form = CanchaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('listar_canchas')
+        data['error'] = 'Error con el ingreso de los datos'
+    data['form']= CanchaForm()
+    return render(request,'control/crearCanchas.html',data)
+def EditarCanchas(request,id):
+    if(request.session.get('usuarioRol') != 'admin'):
+        return redirect('login')
+    data={}
+    query = get_object_or_404(Cancha,Id=id)
+    data['form']= CanchaForm(instance=query)
+    if request.method == 'POST':
+        form = CanchaForm(data=request.POST,instance=query)
+        if form.is_valid():
+            form.save()
+            return redirect('listar_canchas')
+        data['error'] = 'Error con modificar los datos'
+    return render(request,'control/modificarCanchas.html',data)
