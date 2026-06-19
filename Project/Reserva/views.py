@@ -41,7 +41,13 @@ def EditarReserva(request,id):
 def EliminarReserva(request,id):
     if(not request.session.get('usuarioRol')):
         return redirect('login')
-    return render(request,'reserva/eliminarReserva.html')
+    reservaEliminar = get_object_or_404(Reserva, Id=id)
+    data={}
+    data['reserva']=reservaEliminar
+    if request.method == "POST":
+        reservaEliminar.delete()
+        return redirect('listar_reservas')
+    return render(request,'reserva/eliminarReserva.html',data)
 def ListarCliente(request):
     if(not request.session.get('usuarioRol')):
         return redirect('login')
