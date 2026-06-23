@@ -1,8 +1,64 @@
 {% extends 'Base.html' %}
 {% block content %}
-<h1>Home</h1>
-{% if request.session.usuarioId %}
-<h1>{{ request.session.usuarioNombre }}</h1>
-<p>Rol: {{ request.session.usuarioRol }}</p>
-{% endif %}
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <span class="badge fade-up">Reservas online 24/7</span>
+    <h1 class="fade-up d1">Jugá cuando <span class="text-gold">vos quieras.</span></h1>
+    <p class="fade-up d2">
+      Reservá tu cancha de fútbol 5, pádel, tenis o básquet en menos de un minuto.
+      Confirmación inmediata, sin llamados, sin esperas.
+    </p>
+    <div class="hero-ctas fade-up d3" id="reservar">
+      <a href="{% url 'about' %}" class="btn-gold btn-gold-lg">Conoce más</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEPORTES ══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Elegí tu <span class="text-gold">deporte</span></h2>
+      <p>Instalaciones de primer nivel para cada disciplina.</p>
+    </div>
+    <div class="sports-grid">
+      <a href="{% url 'contact' %}" class="sport-card fade-up d1">
+        <div class="emoji">⚽</div>
+        <h3>Canchas de Futbol</h3>
+        <p>Canchas de césped sintético iluminadas.</p>
+        <span class="cta-hint">Reservar →</span>
+      </a>
+      <a href="{% url 'contact' %}" class="sport-card fade-up d2">
+        <div class="emoji">⚽</div>
+        <h3>Futbol 5</h3>
+        <p>canchas de 40m x 20m</p>
+        <span class="cta-hint">Reservar →</span>
+      </a>
+      <a href="{% url 'contact' %}" class="sport-card fade-up d3">
+        <div class="emoji">⚽</div>
+        <h3>Futbol 7</h3>
+        <p>cancha de 50m x 30m</p>
+        <span class="cta-hint">Reservar →</span>
+      </a>
+      <a href="{% url 'contact' %}" class="sport-card fade-up d4">
+        <div class="emoji">⚽</div>
+        <h3>Futbol 11</h3>
+        <p>canchas de 120m x 90m</p>
+        <span class="cta-hint">Reservar →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="cta-banner-wrap">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="cta-banner-inner">
+    </div>
+  </div>
+</div>
+
 {% endblock %}
