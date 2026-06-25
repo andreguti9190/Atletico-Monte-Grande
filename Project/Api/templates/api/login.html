@@ -1,10 +1,28 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Login</h1>
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form }}
-    {{ error }}
-    <button type="submit">Logearse</button>
-</form>
+
+<div class="login-page">
+  <div class="login-card">
+
+    <div class="login-header">
+        <link rel="stylesheet" href="{% static 'api/css/loginstyle.css' %}">
+      <div class="logo-icon"><img src="{% static 'api/src/logo.png' %}" alt="Logo"></div>
+      <h1>Bienvenido</h1>
+      <p>Ingresá tus credenciales para continuar</p>
+    </div>
+
+    {% if error %}
+      <div class="login-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="" method="post">
+      {% csrf_token %}
+      {{ form }}
+      <button type="submit" class="btn-login">Logearse</button>
+    </form>
+
+  </div>
+</div>
+
 {% endblock %}
