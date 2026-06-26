@@ -1,19 +1,58 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Listar Usuarios</h1>
-<a href="{% url 'crear_usuario' %}">Crear</a>
-{% for i in usuarios %}
-<div class="usuario">
-    <h2>{{ i.Nombre}} </h2>
-    <p>{{ i.Email }}</p>
-    <p>{{ i.Clave }}</p>
-    {% if i.Activo %}
-        <p>Activo</p>
-    {% else %}
-        <p>Inactivo</p>
-    {% endif %}
-    <p>{{ i.RolUsuario.Nombre }}</p>
-    <a href="{% url 'editar_usuario' i.Id %}">Editar</a>
+
+<link rel="stylesheet" href="{% static 'api/css/control estilos/listarusuariosstyle.css' %}">
+
+<div class="usuarios-page">
+
+  <div class="usuarios-header">
+    <div>
+      <h1>Listado de <span class="text-gold">Usuarios</span></h1>
+      <p>{{ usuarios|length }} usuario{% if usuarios|length != 1 %}s{% endif %} registrado{% if usuarios|length != 1 %}s{% endif %}</p>
+    </div>
+    <a href="{% url 'crear_usuario' %}" class="btn-gold">+ Crear usuario</a>
+  </div>
+
+  <div class="usuarios-list">
+    {% for i in usuarios %}
+    <div class="usuario-row">
+      <div class="usuario-avatar">{{ i.Nombre|first|upper }}</div>
+      <div class="usuario-info">
+        <div class="info-item">
+          <div class="label">Nombre</div>
+          <div class="value">{{ i.Nombre }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Email</div>
+          <div class="value">{{ i.Email }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Rol</div>
+          <div class="value gold">{{ i.RolUsuario.Nombre }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Estado</div>
+          <div class="value">
+            {% if i.Activo %}
+              <span class="badge-activo">Activo</span>
+            {% else %}
+              <span class="badge-inactivo">Inactivo</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="usuario-actions">
+        <a href="{% url 'editar_usuario' i.Id %}" class="btn-edit">Editar</a>
+      </div>
+    </div>
+    {% empty %}
+    <div class="usuarios-empty">
+      <p>No hay usuarios registrados todavía.</p>
+    </div>
+    {% endfor %}
+  </div>
+
 </div>
-{% endfor %}
+
 {% endblock %}

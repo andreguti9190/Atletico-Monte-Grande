@@ -1,23 +1,72 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Listar Canchas</h1>
-<a href="{% url 'crear_cancha' %}">Crear</a>
-{% for i in canchas %}
-<div class="canchas">
-    <h2>{{ i.Nombre}} </h2>
-    <p>{{ i.Direccion }}</p>
-    {% if not Descripcion %}
-        <p>No tiene descripcion</p>
-    {% else %}
-        <p>{{ i.Descripcion }}</p>
-    {% endif %}
-    <p>{{ i.Precio_hora }}</p>
-    {% if i.Activa %}
-        <p>Activo</p>
-    {% else %}
-        <p>Inactivo</p>
-    {% endif %}
-    <a href="{% url 'editar_cancha' i.Id %}">Editar</a>
+
+<link rel="stylesheet" href="{% static 'api/css/control estilos/listarcanchasstyle.css' %}">
+
+<div class="canchas-page">
+
+  <div class="canchas-header">
+    <div>
+      <h1>Listado de <span class="text-gold">Canchas</span></h1>
+      <p>{{ canchas|length }} cancha{% if canchas|length != 1 %}s{% endif %} registrada{% if canchas|length != 1 %}s{% endif %}</p>
+    </div>
+    <a href="{% url 'crear_cancha' %}" class="btn-gold">+ Crear cancha</a>
+  </div>
+
+  <div class="canchas-list">
+    {% for i in canchas %}
+    <div class="cancha-row">
+
+      <div class="cancha-icon">🏟️</div>
+
+      <div class="cancha-info">
+        <div class="info-item">
+          <div class="label">Nombre</div>
+          <div class="value gold">{{ i.Nombre }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Dirección</div>
+          <div class="value">{{ i.Direccion }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Descripción</div>
+          <div class="value">
+            {% if not i.Descripcion %}
+              <span class="sin-descripcion">Sin descripción</span>
+            {% else %}
+              {{ i.Descripcion }}
+            {% endif %}
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="label">Precio/hora</div>
+          <div class="value">${{ i.Precio_hora }}</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Estado</div>
+          <div class="value">
+            {% if i.Activa %}
+              <span class="badge-activo">Activa</span>
+            {% else %}
+              <span class="badge-inactivo">Inactiva</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="cancha-actions">
+        <a href="{% url 'editar_cancha' i.Id %}" class="btn-edit">Editar</a>
+      </div>
+
+    </div>
+    {% empty %}
+    <div class="canchas-empty">
+      <p>No hay canchas registradas todavía.</p>
+    </div>
+    {% endfor %}
+  </div>
+
 </div>
-{% endfor %}
+
 {% endblock %}

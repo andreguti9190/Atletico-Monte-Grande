@@ -1,10 +1,34 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Crear Reserva</h1>
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form }}
-    {{ error }}
-    <button type="submit">Registrar reserva</button>
-</form>
+
+<link rel="stylesheet" href="{% static 'api/css/reservas estilos/crearreservastyle.css' %}">
+
+<div class="crear-cliente-page">
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <div class="form-icon">📅</div>
+      <div>
+        <h1>Crear <span class="text-gold">Reserva</span></h1>
+        <p>Completá los datos para registrar una nueva reserva</p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="form-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="" method="post">
+      {% csrf_token %}
+      {{ form }}
+      <div class="form-actions">
+        <a href="{% url 'listar_reservas' %}" class="btn-back">← Volver</a>
+        <button type="submit" class="btn-submit">Registrar reserva</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
 {% endblock %}

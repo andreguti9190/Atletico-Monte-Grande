@@ -1,13 +1,39 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Listar Clientes</h1>
-<a href="{% url 'crear_cliente' %}">Crear</a>
-{% for i in clientes %}
-<div class="clientes">
-    <h2>{{ i.Nombre}} </h2>
-    <p>{{ i.Telefono }}</p>
-    <a href="{% url 'editar_cliente' i.Id %}">Modificar</a>
-    <a href="{% url 'eliminar_cliente' i.Id %}">Eliminar</a>
+
+<link rel="stylesheet" href="{% static 'api/css/reservas estilos/clientesstyle.css' %}">
+
+<div class="clientes-page">
+
+  <div class="clientes-header">
+    <div>
+      <h1>Listado de <span class="text-gold">Clientes</span></h1>
+      <p>{{ clientes|length }} cliente{% if clientes|length != 1 %}s{% endif %} registrado{% if clientes|length != 1 %}s{% endif %}</p>
+    </div>
+    <a href="{% url 'crear_cliente' %}" class="btn-gold">+ Crear cliente</a>
+  </div>
+
+  <div class="clientes-list">
+    {% for i in clientes %}
+    <div class="client-row">
+      <div class="client-avatar">{{ i.Nombre|first|upper }}</div>
+      <div class="client-info">
+        <h2>{{ i.Nombre }}</h2>
+        <p>📞 {{ i.Telefono }}</p>
+      </div>
+      <div class="client-actions">
+        <a href="{% url 'editar_cliente' i.Id %}" class="btn-edit">Modificar</a>
+        <a href="{% url 'eliminar_cliente' i.Id %}" class="btn-delete">Eliminar</a>
+      </div>
+    </div>
+    {% empty %}
+    <div class="clientes-empty">
+      <p>No hay clientes registrados todavía.</p>
+    </div>
+    {% endfor %}
+  </div>
+
 </div>
-{% endfor %}
+
 {% endblock %}

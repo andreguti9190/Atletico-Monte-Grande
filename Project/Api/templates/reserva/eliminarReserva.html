@@ -1,9 +1,53 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Eliminar Reserva</h1>
-<form action="" method="post">
-    {% csrf_token %}
-    <p>Estas seguro eliminar la reserva de {{reserva.cliente}} en la cancha {{reserva.cancha}} a las {{reserva.horario}} el dia {{reserva.fecha}}</p>
-    <button type="submit">Eliminar</button>
-</form>
+
+<link rel="stylesheet" href="{% static 'api/css/reservas estilos/eliminarreservastyle.css' %}">
+
+<div class="eliminar-page">
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <div class="form-icon">🗑️</div>
+      <div>
+        <h1>Eliminar <span class="text-danger">Reserva</span></h1>
+        <p>Esta acción no se puede deshacer</p>
+      </div>
+    </div>
+
+    <div class="reserva-detalle">
+      <div class="detalle-item">
+        <span class="detalle-label">Cliente</span>
+        <span class="detalle-value">{{ reserva.cliente }}</span>
+      </div>
+      <div class="detalle-item">
+        <span class="detalle-label">Cancha</span>
+        <span class="detalle-value">{{ reserva.cancha }}</span>
+      </div>
+      <div class="detalle-item">
+        <span class="detalle-label">Horario</span>
+        <span class="detalle-value">{{ reserva.horario }}</span>
+      </div>
+      <div class="detalle-item">
+        <span class="detalle-label">Fecha</span>
+        <span class="detalle-value">{{ reserva.fecha }}</span>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <p>¿Estás seguro que querés eliminar esta reserva? Esta acción es permanente.</p>
+    </div>
+
+    <form action="" method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <a href="{% url 'listar_reservas' %}" class="btn-back">← Volver</a>
+        <button type="submit" class="btn-delete">Eliminar reserva</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
 {% endblock %}

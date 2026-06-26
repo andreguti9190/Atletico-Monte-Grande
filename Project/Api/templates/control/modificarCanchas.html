@@ -1,10 +1,34 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
-<h1>Modificar canchas</h1>
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form }}
-    {{ error }}
-    <button type="submit">Modificar canchas</button>
-</form>
+
+<link rel="stylesheet" href="{% static 'api/css/control estilos/modificarcanchasstyle.css' %}">
+
+<div class="crear-cliente-page">
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <div class="form-icon">✏️</div>
+      <div>
+        <h1>Modificar <span class="text-gold">Cancha</span></h1>
+        <p>Actualizá los datos de la cancha seleccionada</p>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="form-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="" method="post">
+      {% csrf_token %}
+      {{ form }}
+      <div class="form-actions">
+        <a href="{% url 'listar_canchas' %}" class="btn-back">← Volver</a>
+        <button type="submit" class="btn-submit">Guardar cambios</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
 {% endblock %}
