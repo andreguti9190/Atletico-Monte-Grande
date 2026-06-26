@@ -3,6 +3,7 @@ from Api.models import Usuario
 from .models import Cancha
 from Api.forms import UsuarioForm
 from .forms import CanchaForm
+from django.core.mail import send_mail
 
 # Create your views here.
 def Control(request):
@@ -22,7 +23,14 @@ def CrearUsuario(request):
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
         if form.is_valid():
-            form.save()
+            user =form.save()
+            send_mail(
+                subject=f"""Usuario creado para el empleado {user.Nombre}""",
+                message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                from_email=None,  
+                recipient_list=[user.Email],
+                fail_silently=False,
+            )
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
     data['form']= UsuarioForm()
