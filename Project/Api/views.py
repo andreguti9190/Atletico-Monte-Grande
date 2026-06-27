@@ -1,9 +1,13 @@
 from django.shortcuts import render, redirect
 from .forms import *
+from Reserva.models import Reserva
+from datetime import date
 
 # Create your views here.
 def Home(request):
-    return render(request,'api/index.html')
+    data={}
+    data["reservas"] = Reserva.objects.filter(fecha=date.today())
+    return render(request,'api/index.html',data)
 def About(request):
     return render(request,'api/about.html')
 def Contact(request):
