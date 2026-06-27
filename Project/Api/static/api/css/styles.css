@@ -415,3 +415,93 @@ footer {
 .map-section {
   padding: 0 1.25rem 5rem;
 }
+
+/* ── Turnos de Hoy ── */
+.turnos-section {
+  padding: 4rem 1.25rem;
+  background:
+    radial-gradient(circle at 90% 50%, rgba(212,175,55,0.07) 0%, transparent 50%),
+    var(--bg);
+}
+
+.turnos-header {
+  margin-bottom: 2rem;
+}
+
+.turnos-titulo {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0.75rem;
+}
+
+.turnos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.turno-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.turno-row:hover {
+  border-color: var(--gold-border);
+  transform: translateX(3px);
+}
+
+.turno-icon {
+  width: 42px; height: 42px;
+  min-width: 42px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.turno-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.turno-info .label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.turno-info .value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-top: 0.1rem;
+}
+
+.turno-info .value.gold { color: var(--gold); }
+
+.turnos-empty {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 600px) {
+  .turno-row { flex-wrap: wrap; }
+}

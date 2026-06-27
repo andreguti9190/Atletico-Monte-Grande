@@ -15,17 +15,46 @@
   </div>
 </section>
 
-<section>
-  <h2>Turnos de hoy</h2>
-  {% if reservas %}
-  {% for reserva in reservas %}
-  <p>
-    {{ reserva.cancha }} - {{ reserva.horario }} - {{ reserva.cliente.Nombre }}
-  </p>
-  {% endfor %}
-  {% else %}
-  <p>No hay reservas.</p>
-  {% endif %}
+<!-- ══ TURNOS DE HOY ══ -->
+<section class="turnos-section">
+  <div class="container">
+    <div class="turnos-header">
+      <div>
+        <span class="badge">Hoy</span>
+        <h2 class="turnos-titulo">Turnos de <span class="text-gold">hoy</span></h2>
+      </div>
+    </div>
+
+    {% if reservas %}
+    <div class="turnos-list">
+      {% for reserva in reservas %}
+      <div class="turno-row">
+        <div class="turno-icon">⚽</div>
+        <div class="turno-info">
+          <div class="info-item">
+            <div class="label">Cancha</div>
+            <div class="value gold">{{ reserva.cancha }}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Horario</div>
+            <div class="value">{{ reserva.horario }}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Cliente</div>
+            <div class="value">{{ reserva.cliente.Nombre }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="turnos-empty">
+      <p>😴 No hay reservas para hoy.</p>
+    </div>
+    {% endif %}
+
+  </div>
 </section>
 
 <!-- ══ DEPORTES ══ -->
