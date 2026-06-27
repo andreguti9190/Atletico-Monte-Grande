@@ -11,5 +11,6 @@ urlpatterns = [
     path('reserva/create/', CrearReserva, name='crear_reserva'),
     path('reserva/edit/<int:id>/', EditarReserva, name='editar_reserva'),
     path('reserva/delete/<int:id>/', EliminarReserva, name='eliminar_reserva'),
+    path('reserva/search/', BuscarReserva, name='buscar_reservas'),
 ]
 

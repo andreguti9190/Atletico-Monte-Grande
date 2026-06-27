@@ -1,0 +1,42 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block content %}
+
+    <h1>Buscar reservas</h1>
+
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Buscar</button>
+    </form>
+
+    <hr>
+
+    {% if reservas %}
+        <h2>Resultados</h2>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Cancha</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reserva in reservas %}
+                <tr>
+                    <td>{{ reserva.cliente }}</td>
+                    <td>{{ reserva.cancha }}</td>
+                    <td>{{ reserva.fecha }}</td>
+                    <td>{{ reserva.horario }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p>No se encontraron reservas.</p>
+    {% endif %}
+
+{% endblock %}
