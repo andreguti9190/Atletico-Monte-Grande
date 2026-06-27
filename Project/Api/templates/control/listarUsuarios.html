@@ -44,6 +44,7 @@
       </div>
       <div class="usuario-actions">
         <a href="{% url 'editar_usuario' i.Id %}" class="btn-edit">Editar</a>
+        <a href="{% url 'eliminar_usuario' i.Id %}" class="btn-edit">Eliminar</a>
       </div>
     </div>
     {% empty %}

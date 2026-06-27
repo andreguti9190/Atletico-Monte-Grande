@@ -62,6 +62,14 @@ def EditarUsuario(request,id):
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
     return render(request,'control/modificarUsuario.html',data)
+def EliminarUsuario(request,id):
+    usuarioEliminar = get_object_or_404(Usuario,Id=id)
+    data = {}
+    data['usuario']=usuarioEliminar
+    if request.method == "POST":
+        usuarioEliminar.delete()
+        return redirect('listar_usuarios')
+    return render(request,'control/eliminarUsuario.html',data)
 def ListarCanchas(request):
     if(request.session.get('usuarioRol') != 'admin'):
         return redirect('login')
@@ -93,3 +101,11 @@ def EditarCanchas(request,id):
             return redirect('listar_canchas')
         data['error'] = 'Error con modificar los datos'
     return render(request,'control/modificarCanchas.html',data)
+def EliminarCancha(request,id):
+    canchaEliminar = get_object_or_404(Cancha,Id=id)
+    data = {}
+    data['cancha']=canchaEliminar
+    if request.method == "POST":
+        canchaEliminar.delete()
+        return redirect('listar_canchas')
+    return render(request,'control/eliminarCancha.html',data)
