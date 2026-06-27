@@ -4,6 +4,7 @@ from .models import Cancha
 from Api.forms import UsuarioForm
 from .forms import CanchaForm
 from django.core.mail import send_mail
+import secrets
 
 # Create your views here.
 def Control(request):
@@ -23,7 +24,10 @@ def CrearUsuario(request):
     if request.method == 'POST':
         form = UsuarioForm(request.POST)
         if form.is_valid():
-            user =form.save()
+            user =form.save(commit=False)
+            clave = secrets.token_urlsafe(8)
+            user.Clave = clave
+            user.save()
             send_mail(
                 subject=f"""Usuario creado para el empleado {user.Nombre}""",
                 message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
