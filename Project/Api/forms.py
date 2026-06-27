@@ -16,6 +16,6 @@ class UsuarioLoginForm(forms.ModelForm):
 class UsuarioForm(forms.ModelForm):
     class Meta:
         model = Usuario
-        fields = '__all__'
+        fields = ['Nombre','Email','Activo','RolUsuario']
 
 
