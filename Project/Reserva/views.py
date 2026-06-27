@@ -22,7 +22,7 @@ def CrearReserva(request):
         if form.is_valid():
             form.save()
             return redirect('listar_reservas')
-        data['error'] = 'Error con modificar los datos'
+        data['error'] = 'Error turno ya reservado'
     data['form']=ReservaForm()
     return render(request,'reserva/crearReserva.html',data)
 def EditarReserva(request,id):
@@ -35,7 +35,7 @@ def EditarReserva(request,id):
         if form.is_valid():
             form.save()
             return redirect('listar_reservas')
-        data['error'] = 'Error con modificar los datos'
+        data['error'] = 'Error turno ya reservado'
     data['form']=ReservaForm(instance=query)
     return render(request,'reserva/modificarReserva.html',data)
 def EliminarReserva(request,id):

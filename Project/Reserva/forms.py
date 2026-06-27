@@ -9,7 +9,23 @@ class ReservaForm(forms.ModelForm):
     class Meta:
         model = Reserva
         fields = "__all__"
+    def clean(self):
+        cleaned_data = super().clean()
 
+        fecha = cleaned_data.get("fecha")
+        hora = cleaned_data.get("horario")
+        cancha = cleaned_data.get("cancha")
+
+        if Reserva.objects.filter(
+            fecha=fecha,
+            horario=hora,
+            cancha=cancha
+        ).exists():
+            raise forms.ValidationError(
+                "Ya existe una reserva para esa cancha, fecha y hora."
+            )
+
+        return cleaned_data
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 

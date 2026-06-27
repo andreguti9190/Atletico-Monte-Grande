@@ -1,0 +1,34 @@
+{% extends 'Base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'api/css/reservas estilos/eliminarclientesstyle.css' %}">
+
+<div class="eliminar-page">
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <div class="form-icon">🗑️</div>
+      <div>
+        <h1>Eliminar <span class="text-danger">{{ usuario.Nombre }}</span></h1>
+        <p>Esta acción no se puede deshacer</p>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <p>{{ "Si eliminás este usuario ya no podra acceder nunca más." }}</p>
+    </div>
+
+    <form action="" method="post">
+      {% csrf_token %}
+      <div class="form-actions">
+        <a href="{% url 'listar_usuarios' %}" class="btn-back">← Volver</a>
+        <button type="submit" class="btn-delete">Eliminar usuario</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
