@@ -16,6 +16,19 @@
   </div>
 </section>
 
+<section>
+  <h2>Turnos de hoy</h2>
+  {% if reservas %}
+  {% for reserva in reservas %}
+  <p>
+    {{ reserva.cancha }} - {{ reserva.horario }} - {{ reserva.cliente.Nombre }}
+  </p>
+  {% endfor %}
+  {% else %}
+  <p>No hay reservas.</p>
+  {% endif %}
+</section>
+
 <!-- ══ DEPORTES ══ -->
 <section class="section">
   <div class="container">
