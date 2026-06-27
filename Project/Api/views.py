@@ -6,7 +6,7 @@ from datetime import date
 # Create your views here.
 def Home(request):
     data={}
-    data["reservas"] = Reserva.objects.filter(fecha=date.today())
+    data["reservas"] = Reserva.objects.filter(fecha=date.today()).order_by('horario')
     return render(request,'api/index.html',data)
 def About(request):
     return render(request,'api/about.html')

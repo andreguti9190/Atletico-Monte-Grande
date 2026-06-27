@@ -11,7 +11,7 @@ def ListarReservas(request):
     if(not request.session.get('usuarioRol')):
         return redirect('login')
     data={}
-    data['reservas']=Reserva.objects.all()
+    data['reservas']=Reserva.objects.all().order_by('-fecha')
     return render(request,'reserva/listarReservas.html',data)
 def CrearReserva(request):
     if(not request.session.get('usuarioRol')):
