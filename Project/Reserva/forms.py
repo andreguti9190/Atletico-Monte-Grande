@@ -30,7 +30,7 @@ class ReservaForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         hoy = date.today()
-        maximo = hoy + timedelta(days=14)
+        maximo = hoy + timedelta(days=31)
 
         self.fields["cancha"].queryset = Cancha.objects.filter(Activa=True)
 
@@ -38,6 +38,21 @@ class ReservaForm(forms.ModelForm):
             "min": hoy.isoformat(),
             "max": maximo.isoformat(),
         })
+
+class BuscarReservaForm(forms.ModelForm):
+    class Meta:
+        model = Reserva
+        fields = ["cliente", "cancha", "fecha", "horario"]
+        widgets = {
+            "fecha": forms.DateInput(attrs={"type": "date"}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for campo in self.fields.values():
+            campo.required = False
+
 class ClienteForm(forms.ModelForm):
     class Meta:
         model = Cliente

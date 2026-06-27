@@ -48,6 +48,19 @@ def EliminarReserva(request,id):
         reservaEliminar.delete()
         return redirect('listar_reservas')
     return render(request,'reserva/eliminarReserva.html',data)
+def BuscarReserva(request):
+    reservas = Reserva.objects.all()
+    form = BuscarReservaForm(request.GET or None)
+    if form.is_valid():
+        filtros = {}
+        for campo, valor in form.cleaned_data.items():
+            if valor:
+                filtros[campo] = valor
+        reservas = reservas.filter(**filtros)
+    return render(request, "reserva/buscarReserva.html", {
+        "form": form,
+        "reservas": reservas
+    })
 def ListarCliente(request):
     if(not request.session.get('usuarioRol')):
         return redirect('login')

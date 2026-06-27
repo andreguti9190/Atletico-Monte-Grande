@@ -11,6 +11,7 @@
       <h1>Listado de <span class="text-gold">Reservas</span></h1>
       <p>{{ reservas|length }} reserva{% if reservas|length != 1 %}s{% endif %} registrada{% if reservas|length != 1 %}s{% endif %}</p>
     </div>
+    <a href="{% url 'buscar_reservas' %}" class="btn-gold">Buscar reserva</a>
     <a href="{% url 'crear_reserva' %}" class="btn-gold">+ Crear reserva</a>
   </div>
 
