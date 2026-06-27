@@ -95,6 +95,43 @@
 
   <script src="{% static 'api/js/main.js' %}"></script>
 
+  <style>
+  body {
+    animation: pageIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  body.page-out {
+    animation: pageOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes pageOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-10px); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('a').forEach(link => {
+    // Ignorar links externos, anclas y los que abren en nueva pestaña
+    if (
+      link.hostname !== window.location.hostname ||
+      link.getAttribute('href')?.startsWith('#') ||
+      link.target === '_blank'
+    ) return;
+
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      const href = this.href;
+      document.body.classList.add('page-out');
+      setTimeout(() => { window.location.href = href; }, 200);
+    });
+  });
+</script>
 </body>
 
 </html>
