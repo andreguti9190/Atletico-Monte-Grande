@@ -2,41 +2,64 @@
 {% load static %}
 {% block content %}
 
-    <h1>Buscar reservas</h1>
+<link rel="stylesheet" href="{% static 'api/css/reservas estilos/buscarreservastyle.css' %}">
 
+<div class="buscar-page">
+
+  <div class="buscar-header">
+    <span class="res-badge">Panel de reservas</span>
+    <h1>Buscar <span class="text-gold">Reservas</span></h1>
+    <p>Filtrá las reservas por cliente, cancha, fecha u horario.</p>
+  </div>
+
+  <div class="buscar-form-card">
     <form method="get">
-        {{ form.as_p }}
-        <button type="submit">Buscar</button>
+      {{ form.as_p }}
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">🔍 Buscar</button>
+      </div>
     </form>
+  </div>
 
-    <hr>
+  {% if reservas %}
+  <div class="resultados">
 
-    {% if reservas %}
-        <h2>Resultados</h2>
+    <h2 class="resultados-titulo">Resultados <span class="text-gold">({{ reservas|length }})</span></h2>
 
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Cliente</th>
-                    <th>Cancha</th>
-                    <th>Fecha</th>
-                    <th>Hora</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for reserva in reservas %}
-                <tr>
-                    <td>{{ reserva.cliente }}</td>
-                    <td>{{ reserva.cancha }}</td>
-                    <td>{{ reserva.fecha }}</td>
-                    <td>{{ reserva.horario }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="reservas-list">
+      {% for reserva in reservas %}
+      <div class="reserva-row">
+        <div class="reserva-icon">🏟️</div>
+        <div class="reserva-info">
+          <div class="info-item">
+            <div class="label">Cliente</div>
+            <div class="value">{{ reserva.cliente }}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Cancha</div>
+            <div class="value gold">{{ reserva.cancha }}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Fecha</div>
+            <div class="value">{{ reserva.fecha }}</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Horario</div>
+            <div class="value">{{ reserva.horario }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
 
-    {% else %}
-        <p>No se encontraron reservas.</p>
-    {% endif %}
+  </div>
+
+  {% else %}
+  <div class="sin-resultados">
+    <p>😕 No se encontraron reservas.</p>
+  </div>
+  {% endif %}
+
+</div>
 
 {% endblock %}
