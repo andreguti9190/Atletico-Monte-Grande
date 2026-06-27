@@ -132,6 +132,16 @@
     });
   });
 </script>
+
+<script>
+  // Fuerza dark en todos los selects al abrirse
+  document.querySelectorAll('select').forEach(sel => {
+    sel.addEventListener('mousedown', function() {
+      this.style.backgroundColor = '#1a1a1a';
+    });
+  });
+</script>
+
 </body>
 
 </html>

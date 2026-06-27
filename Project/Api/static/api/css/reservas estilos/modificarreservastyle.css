@@ -127,11 +127,3 @@
 .btn-submit:hover { opacity: 0.88; transform: scale(1.02); }
 .btn-submit:active { transform: scale(0.99); }
 
-.form-card select {
-  color-scheme: dark;
-}
-
-.form-card select option {
-  background-color: #1e1e1e;
-  color: var(--fg);
-}
