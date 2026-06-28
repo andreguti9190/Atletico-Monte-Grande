@@ -419,9 +419,6 @@ footer {
 /* ── Turnos de Hoy ── */
 .turnos-section {
   padding: 4rem 1.25rem;
-  background:
-    radial-gradient(circle at 90% 50%, rgba(212,175,55,0.07) 0%, transparent 50%),
-    var(--bg);
 }
 
 .turnos-header {
