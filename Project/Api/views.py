@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from .forms import *
 from Reserva.models import Reserva
 from datetime import date
+from Control.models import Cancha
 
 # Create your views here.
 def Home(request):
@@ -9,7 +10,9 @@ def Home(request):
     data["reservas"] = Reserva.objects.filter(fecha=date.today()).order_by('horario')
     return render(request,'api/index.html',data)
 def About(request):
-    return render(request,'api/about.html')
+    data={}
+    data['canchas'] = Cancha.objects.filter(Activa=True).order_by('Nombre')
+    return render(request,'api/about.html',data)
 def Contact(request):
     return render(request,'api/contact.html')
 def Login(request):

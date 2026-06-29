@@ -18,7 +18,13 @@
     {% for i in canchas %}
     <div class="cancha-row">
 
-      <div class="cancha-icon">🏟️</div>
+      {% if not i.Imagen %}
+        🏟️
+      {% else %}
+      <div class="cancha-icon">
+        <img src="{{i.Imagen.url}}" alt="{{i.Nombre}}">
+      </div>
+      {% endif %}
 
       <div class="cancha-info">
         <div class="info-item">

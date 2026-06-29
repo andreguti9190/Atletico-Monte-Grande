@@ -52,13 +52,14 @@ def EditarUsuario(request,id):
             clave = secrets.token_urlsafe(8)
             user.Clave = clave
             user.save()
-            send_mail(
-                subject=f"""Usuario modificado para el empleado {user.Nombre}""",
-                message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                from_email=None,  
-                recipient_list=[user.Email],
-                fail_silently=False,
-            )
+            if user.Activo:
+                send_mail(
+                    subject=f"""Usuario modificado para el empleado {user.Nombre}""",
+                    message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                    from_email=None,  
+                    recipient_list=[user.Email],
+                    fail_silently=False,
+                )
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
     return render(request,'control/modificarUsuario.html',data)
@@ -81,7 +82,7 @@ def CrearCanchas(request):
         return redirect('login')
     data={}
     if request.method == 'POST':
-        form = CanchaForm(request.POST)
+        form = CanchaForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('listar_canchas')
@@ -95,7 +96,7 @@ def EditarCanchas(request,id):
     query = get_object_or_404(Cancha,Id=id)
     data['form']= CanchaForm(instance=query)
     if request.method == 'POST':
-        form = CanchaForm(data=request.POST,instance=query)
+        form = CanchaForm(request.POST, request.FILES, instance=query)
         if form.is_valid():
             form.save()
             return redirect('listar_canchas')
