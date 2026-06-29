@@ -1,4 +1,5 @@
 {% extends 'Base.html' %}
+{% load static %}
 {% block content %}
 <!-- ══ ACERCA ══ -->
 <section id="acerca" class="about-section">
@@ -42,5 +43,18 @@
       <p>Plataforma online 24/7 para que reserves cuando quieras.</p>
     </div>
   </div>
+</section>
+<section class="canchas">
+  {% for i in canchas %}
+  {% if i.Imagen %}
+  <img src="{{ i.Imagen.url }}" alt="{{ i.Nombre }}" height="300px">
+  {% else %}
+  <img src="{% static 'api/src/canchadefault.png' %}" alt="{{ i.Nombre }}" height="300px">
+  {% endif %}
+  <p>{{i.Nombre}}</p>
+  <p>{{i.Direccion}}</p>
+  <p>{{i.Descripcion}}</p>
+  <p>{{i.Precio_hora}}$/hora</p>
+  {% endfor %}
 </section>
 {% endblock %}

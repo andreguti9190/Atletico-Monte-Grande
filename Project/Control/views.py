@@ -81,7 +81,7 @@ def CrearCanchas(request):
         return redirect('login')
     data={}
     if request.method == 'POST':
-        form = CanchaForm(request.POST)
+        form = CanchaForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('listar_canchas')
@@ -95,7 +95,7 @@ def EditarCanchas(request,id):
     query = get_object_or_404(Cancha,Id=id)
     data['form']= CanchaForm(instance=query)
     if request.method == 'POST':
-        form = CanchaForm(data=request.POST,instance=query)
+        form = CanchaForm(request.POST, request.FILES, instance=query)
         if form.is_valid():
             form.save()
             return redirect('listar_canchas')
