@@ -52,13 +52,14 @@ def EditarUsuario(request,id):
             clave = secrets.token_urlsafe(8)
             user.Clave = clave
             user.save()
-            send_mail(
-                subject=f"""Usuario modificado para el empleado {user.Nombre}""",
-                message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                from_email=None,  
-                recipient_list=[user.Email],
-                fail_silently=False,
-            )
+            if user.Activo:
+                send_mail(
+                    subject=f"""Usuario modificado para el empleado {user.Nombre}""",
+                    message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                    from_email=None,  
+                    recipient_list=[user.Email],
+                    fail_silently=False,
+                )
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
     return render(request,'control/modificarUsuario.html',data)
