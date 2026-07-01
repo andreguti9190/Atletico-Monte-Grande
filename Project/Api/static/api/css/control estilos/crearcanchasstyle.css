@@ -68,6 +68,7 @@
 .form-card input[type="tel"],
 .form-card input[type="date"],
 .form-card input[type="time"],
+.form-card input[type="file"],
 .form-card select,
 .form-card textarea {
   width: 100%;
@@ -94,6 +95,21 @@
   background: var(--bg-card);
   color: var(--fg);
 }
+
+.form-card input[type="file"]::file-selector-button {
+  background: var(--gold);
+  color: #0d0d0d;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: var(--font);
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-right: 0.75rem;
+  transition: opacity var(--transition);
+}
+.form-card input[type="file"]::file-selector-button:hover { opacity: 0.85; }
 
 .form-card input[type="checkbox"] {
   width: 16px;
@@ -139,3 +155,15 @@
 }
 .btn-submit:hover { opacity: 0.88; transform: scale(1.02); }
 .btn-submit:active { transform: scale(0.99); }
+
+/* ── Field group ── */
+.field-group {
+  margin-bottom: 1rem;
+}
+.field-group > label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  margin-bottom: 0.35rem;
+}

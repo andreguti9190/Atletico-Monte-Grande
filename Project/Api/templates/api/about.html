@@ -44,17 +44,27 @@
     </div>
   </div>
 </section>
-<section class="canchas">
-  {% for i in canchas %}
-  {% if i.Imagen %}
-  <img src="{{ i.Imagen.url }}" alt="{{ i.Nombre }}" height="300px">
-  {% else %}
-  <img src="{% static 'api/src/canchadefault.png' %}" alt="{{ i.Nombre }}" height="300px">
-  {% endif %}
-  <p>{{i.Nombre}}</p>
-  <p>{{i.Direccion}}</p>
-  <p>{{i.Descripcion}}</p>
-  <p>{{i.Precio_hora}}$/hora</p>
-  {% endfor %}
+
+<section class="canchas-section">
+  <h2>Nuestras <span class="text-gold">Canchas</span></h2>
+  <div class="canchas-grid">
+    {% for i in canchas %}
+    <div class="cancha-card">
+      {% if i.Imagen %}
+        <img class="cancha-card-img" src="{{ i.Imagen.url }}" alt="{{ i.Nombre }}">
+      {% else %}
+        <img class="cancha-card-img" src="{% static 'api/src/canchadefault.png' %}" alt="{{ i.Nombre }}">
+      {% endif %}
+      <div class="cancha-card-body">
+        <h3>{{ i.Nombre }}</h3>
+        <p class="direccion">{{ i.Direccion }}</p>
+        {% if i.Descripcion %}
+          <p class="descripcion">{{ i.Descripcion }}</p>
+        {% endif %}
+        <p class="precio">${{ i.Precio_hora }}/hora</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}

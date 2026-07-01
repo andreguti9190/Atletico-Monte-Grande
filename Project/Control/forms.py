@@ -5,4 +5,6 @@ class CanchaForm(forms.ModelForm):
     class Meta:
         model = Cancha
         fields = '__all__'
-
+        widgets = {
+            'Imagen': forms.FileInput(),
+        }
