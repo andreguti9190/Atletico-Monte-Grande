@@ -70,14 +70,20 @@
 }
 
 .cancha-icon {
-  width: 42px; height: 42px;
-  min-width: 42px;
+  width: 90px; height: 90px;
+  min-width: 90px;
   background: var(--gold-light);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  font-size: 1.2rem;
+  font-size: 2rem;
+  overflow: hidden;
+}
+.cancha-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cancha-info {

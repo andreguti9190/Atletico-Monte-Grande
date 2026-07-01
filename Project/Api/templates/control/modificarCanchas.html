@@ -21,7 +21,30 @@
 
     <form action="" method="post" enctype="multipart/form-data">
       {% csrf_token %}
-      {{ form }}
+
+      {% for field in form %}
+        {% if field.name == 'Imagen' %}
+          <div class="field-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if form.instance.Imagen %}
+              <div class="current-image">
+                <img src="{{ form.instance.Imagen.url }}" alt="Imagen actual">
+                <label class="btn-delete">
+                  <input type="checkbox" name="Imagen-clear" id="Imagen-clear_id">
+                  Eliminar imagen
+                </label>
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="field-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endif %}
+      {% endfor %}
+
       <div class="form-actions">
         <a href="{% url 'listar_canchas' %}" class="btn-back">← Volver</a>
         <button type="submit" class="btn-submit">Guardar cambios</button>
