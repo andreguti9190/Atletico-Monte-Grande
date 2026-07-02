@@ -26,6 +26,6 @@ if not User.objects.filter(username='admin').exists():
 python manage.py shell -c "
 from Api.models import Rol
 
-Rol.objects.get_or_create(id=1, defaults={'Nombre': 'Administrador'})
-Rol.objects.get_or_create(id=2, defaults={'Nombre': 'Recepcionista'})
+Rol.objects.get_or_create(id=1, defaults={'Nombre': 'admin'})
+Rol.objects.get_or_create(id=2, defaults={'Nombre': 'recepcionista'})
 "
