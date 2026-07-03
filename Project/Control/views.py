@@ -28,13 +28,17 @@ def CrearUsuario(request):
             clave = secrets.token_urlsafe(8)
             user.Clave = clave
             user.save()
-            send_mail(
-                subject=f"""Usuario creado para el empleado {user.Nombre}""",
-                message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                from_email=None,  
-                recipient_list=[user.Email],
-                fail_silently=False,
-            )
+            try:
+                send_mail(
+                    subject=f"""Usuario creado para el empleado {user.Nombre}""",
+                    message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                    from_email=None,  
+                    recipient_list=[user.Email],
+                    fail_silently=False,
+                )
+            except Exception as e:
+                print(repr(e))
+                raise
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
     data['form']= UsuarioForm()
