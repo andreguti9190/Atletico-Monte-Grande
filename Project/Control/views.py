@@ -29,7 +29,9 @@ def CrearUsuario(request):
             clave = secrets.token_urlsafe(8)
             user.Clave = clave
             user.save()
+            print("1")
             try:
+                print("2")
                 send_mail(
                     subject=f"""Usuario creado para el empleado {user.Nombre}""",
                     message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
@@ -37,10 +39,13 @@ def CrearUsuario(request):
                     recipient_list=[user.Email],
                     fail_silently=False,
                 )
+                print("3")
             except Exception as e:
+                print("4")
                 print("ERROR SMTP:", repr(e))
                 traceback.print_exc()
                 raise
+            print("5")
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
     data['form']= UsuarioForm()
