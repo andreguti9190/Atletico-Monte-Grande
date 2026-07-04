@@ -5,6 +5,7 @@ from Api.forms import UsuarioForm
 from .forms import CanchaForm
 from django.core.mail import send_mail
 import secrets
+import traceback
 
 # Create your views here.
 def Control(request):
@@ -37,7 +38,8 @@ def CrearUsuario(request):
                     fail_silently=False,
                 )
             except Exception as e:
-                print(repr(e))
+                print("ERROR SMTP:", repr(e))
+                traceback.print_exc()
                 raise
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
