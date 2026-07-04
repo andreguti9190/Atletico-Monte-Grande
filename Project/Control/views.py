@@ -43,8 +43,7 @@ def CrearUsuario(request):
                 subject=f"""Usuario creado para el empleado {user.Nombre}""",
                 message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
                 from_email=None,  
-                recipient_list=[user.Email],
-                 fail_silently=False,
+                recipient_list=[user.Email]
             )
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
@@ -68,8 +67,7 @@ def EditarUsuario(request,id):
                     subject=f"""Usuario modificado para el empleado {user.Nombre}""",
                     message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
                     from_email=None,  
-                    recipient_list=[user.Email],
-                    fail_silently=False,
+                    recipient_list=[user.Email]
                 )
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
