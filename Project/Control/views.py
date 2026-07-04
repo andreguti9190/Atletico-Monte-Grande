@@ -40,10 +40,10 @@ def CrearUsuario(request):
             user.Clave = clave
             user.save()
             send_email_thread(
-                subject=f"""Usuario creado para el empleado {user.Nombre}""",
-                message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                from_email=None,  
-                recipient_list=[user.Email]
+                f"""Usuario creado para el empleado {user.Nombre}""",
+                f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                None,  
+                [user.Email]
             )
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
@@ -64,10 +64,10 @@ def EditarUsuario(request,id):
             user.save()
             if user.Activo:
                 send_email_thread(
-                    subject=f"""Usuario modificado para el empleado {user.Nombre}""",
-                    message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                    from_email=None,  
-                    recipient_list=[user.Email]
+                    f"""Usuario modificado para el empleado {user.Nombre}""",
+                    f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                    None,  
+                    [user.Email]
                 )
             return redirect('listar_usuarios')
         data['error'] = 'Error con modificar los datos'
