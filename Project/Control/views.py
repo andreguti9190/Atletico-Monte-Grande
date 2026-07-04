@@ -5,7 +5,17 @@ from Api.forms import UsuarioForm
 from .forms import CanchaForm
 from django.core.mail import send_mail
 import secrets
-import traceback
+import threading
+
+def enviar_mail_async(subject, message, from_email, recipient_list):
+    send_mail(subject, message, from_email, recipient_list, fail_silently=False)
+
+def send_email_thread(subject, message, from_email, recipient_list):
+    thread = threading.Thread(
+        target=enviar_mail_async,
+        args=(subject, message, from_email, recipient_list)
+    )
+    thread.start()
 
 # Create your views here.
 def Control(request):
@@ -29,23 +39,13 @@ def CrearUsuario(request):
             clave = secrets.token_urlsafe(8)
             user.Clave = clave
             user.save()
-            print("1")
-            try:
-                print("2")
-                send_mail(
-                    subject=f"""Usuario creado para el empleado {user.Nombre}""",
-                    message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
-                    from_email=None,  
-                    recipient_list=[user.Email],
-                    fail_silently=False,
-                )
-                print("3")
-            except Exception as e:
-                print("4")
-                print("ERROR SMTP:", repr(e))
-                traceback.print_exc()
-                raise
-            print("5")
+            send_email_thread(
+                subject=f"""Usuario creado para el empleado {user.Nombre}""",
+                message=f"""Su cuenta fue creada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
+                from_email=None,  
+                recipient_list=[user.Email],
+                 fail_silently=False,
+            )
             return redirect('listar_usuarios')
         data['error'] = 'Error con el ingreso de los datos'
     data['form']= UsuarioForm()
@@ -64,7 +64,7 @@ def EditarUsuario(request,id):
             user.Clave = clave
             user.save()
             if user.Activo:
-                send_mail(
+                send_email_thread(
                     subject=f"""Usuario modificado para el empleado {user.Nombre}""",
                     message=f"""Su cuenta fue modificada correctamente \nSu email: {user.Email} \nSu Contraseña: {user.Clave}""",
                     from_email=None,  
