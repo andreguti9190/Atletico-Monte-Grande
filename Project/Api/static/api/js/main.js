@@ -30,3 +30,25 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 
 sections.forEach(s => observer.observe(s));
+
+// ── Mouse glow ──
+const glow = document.getElementById('mouse-glow');
+let glowActive = false;
+let scrollTimer = null;
+
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top  = e.clientY + 'px';
+  if (!glowActive) {
+    glowActive = true;
+  }
+  glow.style.opacity = '1';
+});
+
+window.addEventListener('scroll', () => {
+  glow.style.opacity = '0';
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(() => {
+    if (glowActive) glow.style.opacity = '1';
+  }, 300);
+});

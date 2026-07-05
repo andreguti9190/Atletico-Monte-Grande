@@ -19,6 +19,8 @@
 
 <body>
 
+  <div id="mouse-glow" aria-hidden="true"></div>
+
   <!-- ══ HEADER ══ -->
   <header>
     <div class="header-inner container">
@@ -95,25 +97,24 @@
   </footer>
 
   <script src="{% static 'api/js/main.js' %}"></script>
-
-  <style>
+<style>
   body {
-    animation: pageIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
+  animation: pageIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
 
-  @keyframes pageIn {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+@keyframes pageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
-  body.page-out {
-    animation: pageOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
+body.page-out {
+  animation: pageOut 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
 
-  @keyframes pageOut {
-    from { opacity: 1; transform: translateY(0); }
-    to   { opacity: 0; transform: translateY(-10px); }
-  }
+@keyframes pageOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
 </style>
 
 <script>
