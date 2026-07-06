@@ -586,19 +586,21 @@ select:focus option:checked {
   margin-top: 0.75rem;
 }
 
-/* ── Mouse glow ── */
-#mouse-glow {
-  position: fixed;
-  width: 90px;
-  height: 90px;
-  background: radial-gradient(circle at center, rgba(212,175,55,0.65) 0%, rgba(212,175,55,0.25) 35%, transparent 65%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  left: 0;
-  top: 0;
-  margin-left: -45px;
-  margin-top: -45px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+/* ── Mouse glow (solo en dispositivos con mouse) ── */
+@media (hover: hover) and (pointer: fine) {
+  #mouse-glow {
+    position: fixed;
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle at center, rgba(212,175,55,0.65) 0%, rgba(212,175,55,0.25) 35%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    margin-left: -45px;
+    margin-top: -45px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 }
