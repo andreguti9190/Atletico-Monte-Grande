@@ -11,10 +11,10 @@ html { scroll-behavior: smooth; }
   --border:          rgba(255,255,255,0.08);
   --fg:              #f5f5f5;
   --fg-muted:        #888;
-  --radius-sm:       6px;
-  --radius-md:       10px;
-  --radius-lg:       16px;
-  --radius-xl:       20px;
+  --radius-sm:       4px;
+  --radius-md:       6px;
+  --radius-lg:       10px;
+  --radius-xl:       14px;
   --shadow-gold:     0 4px 24px rgba(212,175,55,0.25);
   --transition:      0.22s cubic-bezier(0.4,0,0.2,1);
   --font:            'Inter', system-ui, sans-serif;
@@ -186,10 +186,7 @@ nav a.active::after { width: 100%; }
 .hero { position: relative; overflow: hidden; }
 .hero-bg {
   position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 18% 22%, rgba(212,175,55,0.18) 0%, transparent 42%),
-    radial-gradient(circle at 80% 65%, rgba(212,175,55,0.12) 0%, transparent 38%),
-    linear-gradient(to bottom, #141414, #0d0d0d);
+  background: #111;
 }
 .hero-inner {
   position: relative;
@@ -280,7 +277,7 @@ nav a.active::after { width: 100%; }
 /* ── CTA Banner ── */
 .cta-banner-wrap { padding: 0 1.25rem 5rem; }
 .cta-banner {
-  border-radius: 24px;
+  border-radius: 14px;
   background: linear-gradient(135deg, var(--bg-card) 0%, #111 100%);
   border: 1px solid var(--border);
   padding: 3.5rem;
@@ -601,4 +598,10 @@ select:focus option:checked {
   margin-top: -45px;
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+/* Fuentes */
+.capriola-regular {
+  font-family: "Capriola", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }

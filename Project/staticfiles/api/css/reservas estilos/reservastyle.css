@@ -5,10 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: 3rem 1.25rem;
-  background:
-    radial-gradient(circle at 15% 25%, rgba(212,175,55,0.14) 0%, transparent 48%),
-    radial-gradient(circle at 85% 70%, rgba(212,175,55,0.09) 0%, transparent 42%),
-    var(--bg);
+  background: var(--bg);
 }
 
 .reservacion-hero {

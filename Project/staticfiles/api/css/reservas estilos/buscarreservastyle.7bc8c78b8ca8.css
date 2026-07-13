@@ -1,0 +1,183 @@
+/* ── Buscar Reserva ── */
+.buscar-page {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  background: var(--bg);
+}
+
+.buscar-header {
+  max-width: 960px;
+  margin: 0 auto 2rem;
+}
+
+.buscar-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 1rem;
+}
+
+.buscar-header p {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+
+.res-badge {
+  display: inline-block;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-light);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+}
+
+/* Form card */
+.buscar-form-card {
+  max-width: 960px;
+  margin: 0 auto 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+}
+
+.buscar-form-card input[type="text"],
+.buscar-form-card input[type="number"],
+.buscar-form-card input[type="date"],
+.buscar-form-card input[type="time"],
+.buscar-form-card select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  color: var(--fg);
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition);
+  margin-bottom: 1.25rem;
+}
+
+.buscar-form-card input:focus,
+.buscar-form-card select:focus {
+  border-color: var(--gold-border);
+  background: var(--gold-light);
+}
+
+.buscar-form-card p { margin-bottom: 0; }
+
+.form-actions { margin-top: 0.5rem; }
+
+.btn-submit {
+  background: var(--gold);
+  color: #0d0d0d;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: var(--font);
+  padding: 0.7rem 2rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.btn-submit:hover { opacity: 0.88; transform: scale(1.02); }
+.btn-submit:active { transform: scale(0.99); }
+
+/* Resultados */
+.resultados {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.resultados-titulo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.reservas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.reserva-row {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.reserva-row:hover {
+  border-color: var(--gold-border);
+  transform: translateX(3px);
+}
+
+.reserva-icon {
+  width: 42px; height: 42px;
+  min-width: 42px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.reserva-info {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.info-item .label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+}
+
+.info-item .value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-top: 0.1rem;
+}
+
+.info-item .value.gold { color: var(--gold); }
+
+/* Sin resultados */
+.sin-resultados {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3rem;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 600px) {
+  .reserva-row { flex-wrap: wrap; }
+}
+.buscar-form-card select option {
+  background-color: #1e1e1e;
+  color: var(--fg);
+}
+.buscar-form-card select {
+  color-scheme: dark;
+}
