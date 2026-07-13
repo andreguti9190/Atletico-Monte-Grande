@@ -576,6 +576,7 @@ select:focus option:checked {
   margin-top: 0.6rem;
   line-height: 1.5;
 }
+
 .cancha-card-body .precio {
   font-size: 1.1rem;
   font-weight: 700;
